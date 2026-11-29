@@ -32,13 +32,13 @@ parse_jbpf_io_channel_desc(
     if (!cfg.IsDefined() || !cfg["name"].IsDefined())
         return JBPF_LCM_PARSE_REQ_FAILED;
     auto name = cfg["name"].as<string>();
-    if (name.length() > JBPF_IO_CHANNEL_NAME_LEN - 1 || name.empty()) {
+    if (name.size() > JBPF_IO_CHANNEL_NAME_LEN - 1 || name.empty()) {
         cout << "codelet_descriptor[]." << path << "[].name length must be between 1 and "
              << JBPF_IO_CHANNEL_NAME_LEN - 1 << " characters long." << endl;
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
     name.copy(dest->name, JBPF_IO_CHANNEL_NAME_LEN - 1);
-    dest->name[name.length()] = '\0';
+    dest->name[name.size()] = '\0';
 
     if (cfg["stream_id"].IsDefined()) {
         auto stream_id = cfg["stream_id"].as<string>();
@@ -55,14 +55,14 @@ parse_jbpf_io_channel_desc(
     if (cfg["serde"].IsDefined() && cfg["serde"]["file_path"].IsDefined()) {
         auto file_path = cfg["serde"]["file_path"].as<string>();
         auto_expand_environment_variables(file_path);
-        if (file_path.length() > JBPF_PATH_LEN - 1 || name.empty()) {
+        if (file_path.size() > JBPF_PATH_LEN - 1 || name.empty()) {
             cout << "codelet_descriptor[]." << path << "[].serde.file_path length must be between 1 and "
                  << JBPF_PATH_LEN - 1 << " characters long." << endl;
             return JBPF_LCM_PARSE_REQ_FAILED;
         }
 
         file_path.copy(dest->serde.file_path, JBPF_PATH_LEN - 1);
-        dest->serde.file_path[file_path.length()] = '\0';
+        dest->serde.file_path[file_path.size()] = '\0';
         dest->has_serde = true;
     }
     return JBPF_LCM_PARSE_REQ_SUCCESS;
@@ -76,31 +76,31 @@ parse_jbpf_linked_map_descriptor(YAML::Node cfg, jbpf_linked_map_descriptor_s* d
         return JBPF_LCM_PARSE_REQ_FAILED;
 
     auto linked_codelet_name = cfg["linked_codelet_name"].as<string>();
-    if (linked_codelet_name.length() > JBPF_CODELET_NAME_LEN - 1 || linked_codelet_name.empty()) {
+    if (linked_codelet_name.size() > JBPF_CODELET_NAME_LEN - 1 || linked_codelet_name.empty()) {
         cout << "codelet_descriptor[].linked_maps[].linked_codelet_name length must be between 1 and "
              << JBPF_CODELET_NAME_LEN - 1 << " characters long." << endl;
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
     linked_codelet_name.copy(dest->linked_codelet_name, JBPF_CODELET_NAME_LEN - 1);
-    dest->linked_codelet_name[linked_codelet_name.length()] = '\0';
+    dest->linked_codelet_name[linked_codelet_name.size()] = '\0';
 
     auto linked_map_name = cfg["linked_map_name"].as<string>();
-    if (linked_map_name.length() > JBPF_MAP_NAME_LEN - 1 || linked_map_name.empty()) {
+    if (linked_map_name.size() > JBPF_MAP_NAME_LEN - 1 || linked_map_name.empty()) {
         cout << "codelet_descriptor[].linked_maps[].linked_map_name length must be between 1 and "
              << JBPF_MAP_NAME_LEN - 1 << " characters long." << endl;
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
     linked_map_name.copy(dest->linked_map_name, JBPF_MAP_NAME_LEN - 1);
-    dest->linked_map_name[linked_map_name.length()] = '\0';
+    dest->linked_map_name[linked_map_name.size()] = '\0';
 
     auto map_name = cfg["map_name"].as<string>();
-    if (map_name.length() > JBPF_MAP_NAME_LEN - 1 || map_name.empty()) {
+    if (map_name.size() > JBPF_MAP_NAME_LEN - 1 || map_name.empty()) {
         cout << "codelet_descriptor[].linked_maps[].map_name length must be between 1 and " << JBPF_MAP_NAME_LEN - 1
              << " characters long." << endl;
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
     map_name.copy(dest->map_name, JBPF_MAP_NAME_LEN - 1);
-    dest->map_name[map_name.length()] = '\0';
+    dest->map_name[map_name.size()] = '\0';
 
     return JBPF_LCM_PARSE_REQ_SUCCESS;
 }
@@ -115,32 +115,32 @@ parse_jbpf_codelet_descriptor(YAML::Node cfg, jbpf_codelet_descriptor_s* dest, c
     }
 
     auto codelet_name = cfg["codelet_name"].as<string>();
-    if (codelet_name.length() > JBPF_CODELET_NAME_LEN - 1) {
+    if (codelet_name.size() > JBPF_CODELET_NAME_LEN - 1) {
         cout << "codelet_descriptor[].codelet_name length must between 1 and " << JBPF_CODELET_NAME_LEN - 1
              << " characters long." << endl;
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
     codelet_name.copy(dest->codelet_name, JBPF_CODELET_NAME_LEN - 1);
-    dest->codelet_name[codelet_name.length()] = '\0';
+    dest->codelet_name[codelet_name.size()] = '\0';
 
     auto hook_name = cfg["hook_name"].as<string>();
-    if (hook_name.length() > JBPF_HOOK_NAME_LEN - 1) {
+    if (hook_name.size() > JBPF_HOOK_NAME_LEN - 1) {
         cout << "codelet_descriptor[].hook_name length must between 1 and " << JBPF_HOOK_NAME_LEN - 1
              << " characters long." << endl;
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
     hook_name.copy(dest->hook_name, JBPF_HOOK_NAME_LEN - 1);
-    dest->hook_name[hook_name.length()] = '\0';
+    dest->hook_name[hook_name.size()] = '\0';
 
     auto codelet_path = cfg["codelet_path"].as<string>();
     auto_expand_environment_variables(codelet_path);
-    if (codelet_path.length() > JBPF_PATH_LEN - 1) {
+    if (codelet_path.size() > JBPF_PATH_LEN - 1) {
         cout << "codelet_descriptor[].codelet_path length must between 1 and " << JBPF_PATH_LEN - 1
              << " characters long." << endl;
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
     codelet_path.copy(dest->codelet_path, JBPF_PATH_LEN - 1);
-    dest->codelet_path[codelet_path.length()] = '\0';
+    dest->codelet_path[codelet_path.size()] = '\0';
 
     if (cfg["priority"].IsDefined()) {
         auto priority = cfg["priority"].as<uint32_t>();
@@ -234,13 +234,13 @@ parse_jbpf_codeletset_load_req(YAML::Node cfg, jbpf_codeletset_load_req* dest, c
 
     // Parse and validate codeletset_id
     auto name = cfg["codeletset_id"].as<std::string>();
-    if (name.empty() || name.length() > JBPF_CODELETSET_NAME_LEN - 1) {
+    if (name.empty() || name.size() > JBPF_CODELETSET_NAME_LEN - 1) {
         cout << "codeletset_id length must be between 1 and " << JBPF_CODELETSET_NAME_LEN - 1 << " characters long.\n";
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
 
     name.copy(dest->codeletset_id.name, JBPF_CODELETSET_NAME_LEN - 1);
-    dest->codeletset_id.name[name.length()] = '\0';
+    dest->codeletset_id.name[name.size()] = '\0';
 
     // Validate number of descriptors
     std::size_t num_descriptors = cfg["codelet_descriptor"].size();
@@ -282,13 +282,13 @@ parse_jbpf_codeletset_unload_req(YAML::Node cfg, jbpf_codeletset_unload_req* des
         cout << "codeletset_id cannot be empty.\n";
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
-    if (name.length() > JBPF_CODELETSET_NAME_LEN - 1) {
+    if (name.size() > JBPF_CODELETSET_NAME_LEN - 1) {
         cout << "codeletset_id exceeds maximum length of " << JBPF_CODELETSET_NAME_LEN - 1 << " characters.\n";
         return JBPF_LCM_PARSE_REQ_FAILED;
     }
 
     name.copy(dest->codeletset_id.name, JBPF_CODELETSET_NAME_LEN - 1);
-    dest->codeletset_id.name[name.length()] = '\0';
+    dest->codeletset_id.name[name.size()] = '\0';
 
     return JBPF_LCM_PARSE_REQ_SUCCESS;
 }

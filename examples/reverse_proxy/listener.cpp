@@ -94,7 +94,7 @@ handle_request(http::request<Body, http::basic_fields<Allocator>>&& req, Send&& 
         auto codeletset_id = req.target();
         codeletset_id = codeletset_id.substr(1, codeletset_id.size() - 1);
         jbpf_codeletset_unload_req_s unload_req = {0};
-        if (codeletset_id.length() > JBPF_CODELETSET_NAME_LEN - 1)
+        if (codeletset_id.size() > JBPF_CODELETSET_NAME_LEN - 1)
             return send(bad_request(
                 "Expected codeletset_id.name length must be at most " + std::to_string(JBPF_CODELETSET_NAME_LEN - 1)));
         codeletset_id.copy(unload_req.codeletset_id.name, JBPF_CODELETSET_NAME_LEN - 1);
@@ -331,13 +331,13 @@ run_listener(int ac, char** av)
     if (vm.count("address"))
         address = vm.at("address").as<std::string>();
 
-    if (address.length() > JBPF_LCM_IPC_ADDRESS_LEN - 1) {
+    if (address.size() > JBPF_LCM_IPC_ADDRESS_LEN - 1) {
         std::cerr << "--address length must be at most " << JBPF_LCM_IPC_ADDRESS_LEN - 1 << std::endl;
         return EXIT_FAILURE;
     }
 
     address.copy(destination.path, JBPF_LCM_IPC_ADDRESS_LEN - 1);
-    destination.path[address.length()] = '\0';
+    destination.path[address.size()] = '\0';
 
     // The io_context is required for all I/O
     net::io_context ioc{THREAD_COUNT};

@@ -57,12 +57,12 @@ from_hex(string hex, jbpf_io_stream_id_t* dest)
 {
     vector<char> stream_id;
 
-    if (hex.length() != JBPF_IO_STREAM_ID_LEN * 2) {
+    if (hex.size() != JBPF_IO_STREAM_ID_LEN * 2) {
         cerr << "Invalid hex string length" << endl;
         return EXIT_FAILURE;
     }
 
-    for (unsigned int i = 0; i < hex.length(); i += 2)
+    for (unsigned int i = 0; i < hex.size(); i += 2)
         stream_id.push_back((char)strtol(hex.substr(i, 2).c_str(), NULL, 16));
 
     copy(begin(stream_id), end(stream_id), begin(dest->id));

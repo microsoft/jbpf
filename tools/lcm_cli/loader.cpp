@@ -59,7 +59,7 @@ parseArgs(int ac, char** av, lcm_cli_config* opts)
         switch (getopt(ac, av, "a:c:lu")) {
         case 'a': {
             address = string(optarg);
-            if (address.length() > JBPF_LCM_IPC_ADDRESS_LEN - 1) {
+            if (address.size() > JBPF_LCM_IPC_ADDRESS_LEN - 1) {
                 cout << "-a length must be at most " << JBPF_LCM_IPC_ADDRESS_LEN - 1 << endl;
                 return JBPF_LCM_CLI_INVALID_ARGS;
             }
@@ -113,7 +113,7 @@ parseArgs(int ac, char** av, lcm_cli_config* opts)
     }
 
     address.copy(opts->addr.path, JBPF_LCM_IPC_NAME_LEN - 1);
-    opts->addr.path[address.length()] = '\0';
+    opts->addr.path[address.size()] = '\0';
 
     if (!exists(filename)) {
         cout << "File " << filename << " does not exist" << endl;
