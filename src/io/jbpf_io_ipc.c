@@ -196,7 +196,10 @@ dipc_ctrl_thread(void* args)
 
     pthread_mutex_unlock(&ipc_ctx->lock);
 
-    while (ipc_ctx->dipc_ctrl_thread_run) {
+    // dipc_ctrl_thread_run is written with __sync_lock_test_and_set() (an atomic store), so it
+    // must be read atomically too. A plain load races with those stores (undefined behavior),
+    // and the optimizer may hoist it out of this loop, which never writes the flag itself.
+    while (__atomic_load_n(&ipc_ctx->dipc_ctrl_thread_run, __ATOMIC_SEQ_CST)) {
         event_count = epoll_wait(ipc_ctx->dipc_epoll_fd, events, MAX_JBPF_EPOLL_EVENTS, 500);
 
         // First check events coming from the UNIX socket
@@ -477,7 +480,7 @@ jbpf_io_ipc_init(struct jbpf_io_ipc_cfg* dipc_cfg, struct jbpf_io_ctx* io_ctx)
     pthread_mutex_lock(&ipc_ctx->lock);
 
     /* Wait for thread to be ready */
-    while (!ipc_ctx->dipc_ctrl_thread_run) {
+    while (!__atomic_load_n(&ipc_ctx->dipc_ctrl_thread_run, __ATOMIC_SEQ_CST)) {
         pthread_cond_wait(&ipc_ctx->cond, &ipc_ctx->lock);
     }
 

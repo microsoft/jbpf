@@ -16,6 +16,7 @@ on:
       dockerType:
         description: 'Docker Type (e.g., mariner, ubuntu22.04, ubuntu24.04)'
         required: true
+        type: choice
         default: 'mariner'
         options:
           - mariner
@@ -24,6 +25,7 @@ on:
       testCase:
         description: 'Test Case (e.g., test0, test1, test2, test3, test4, test5, test6, test7)'
         required: true
+        type: choice
         default: 'test0'
         options:
           - test0
@@ -53,7 +55,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set Build Parameters
         id: set_params
@@ -144,7 +146,7 @@ jobs:
           fi
 
       - name: Upload Test Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: jbpf-amd64-test-artifacts-${{ matrix.dockerType }}-${{ matrix.testCase }}
           path: ${{ github.workspace }}/artifacts

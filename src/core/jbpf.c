@@ -1666,7 +1666,7 @@ jbpf_maintenance_thread_start(void* arg)
 
     sem_post(&jmaintenance_thread_sem);
 
-    while (jbpf_ctx.jbpf_maintenance_run) {
+    while (__atomic_load_n(&jbpf_ctx.jbpf_maintenance_run, __ATOMIC_SEQ_CST)) {
 
         end = jbpf_measure_stop_time();
 
@@ -1777,7 +1777,7 @@ jbpf_io_thread_start(void* arg)
 
     sem_post(&jio_thread_sem);
 
-    while (jbpf_ctx.jbpf_io_run) {
+    while (__atomic_load_n(&jbpf_ctx.jbpf_io_run, __ATOMIC_SEQ_CST)) {
 
         // Send out messages
         _jbpf_handle_out_bufs(config->io_config.io_thread_config.output_handler_ctx);
