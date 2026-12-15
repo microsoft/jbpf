@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <dlfcn.h>
 #include <sys/mman.h>
+#include <sys/socket.h>
 #include <ctype.h>
 #include <unistd.h>
 
