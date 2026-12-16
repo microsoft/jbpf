@@ -45,6 +45,9 @@
              (jbpf_helper_func_t)jbpf_control_input_receive},                                                        \
             {"jbpf_get_output_buf", JBPF_GET_OUTPUT_BUF, (jbpf_helper_func_t)jbpf_get_output_buf},                   \
             {"jbpf_send_output", JBPF_SEND_OUTPUT, (jbpf_helper_func_t)jbpf_send_output},                            \
+            {"jbpf_time_get_monotonic_ns",                                                                           \
+             JBPF_TIME_GET_MONOTONIC_NS,                                                                             \
+             (jbpf_helper_func_t)jbpf_time_get_monotonic_ns},                                                        \
     }
 
 struct __control_input_ctx
@@ -330,6 +333,18 @@ jbpf_time_get_ns(void)
     uint64_t curr_time_ns = 0;
     clock_gettime(CLOCK_REALTIME, &curr_time);
     curr_time_ns = curr_time.tv_nsec + curr_time.tv_sec * 1.0e9;
+    return curr_time_ns;
+}
+
+static uint64_t
+jbpf_time_get_monotonic_ns(void)
+{
+    struct timespec curr_time = {0, 0};
+    uint64_t curr_time_ns = 0;
+    clock_gettime(CLOCK_MONOTONIC, &curr_time);
+
+    // Integer arithmetic: avoid floating-point precision loss above 2^53 ns.
+    curr_time_ns = (uint64_t)curr_time.tv_nsec + (uint64_t)curr_time.tv_sec * 1000000000ULL;
     return curr_time_ns;
 }
 

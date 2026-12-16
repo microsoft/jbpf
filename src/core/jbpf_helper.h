@@ -86,6 +86,14 @@ static int (*jbpf_map_dump)(void*, void*, uint32_t, uint64_t) = (int (*)(void*, 
 static uint64_t (*jbpf_time_get_ns)(void) = (uint64_t(*)(void))JBPF_TIME_GET_NS;
 
 /**
+ * @brief Returns the time in nanoseconds. Uses clock_gettime(CLOCK_MONOTONIC) internally.
+ * @return The current time in nanoseconds.
+ * @ingroup jbpf_agent
+ * @ingroup helper_function
+ */
+static uint64_t (*jbpf_time_get_monotonic_ns)(void) = (uint64_t(*)(void))JBPF_TIME_GET_MONOTONIC_NS;
+
+/**
  * @brief Returns the time in nanoseconds. Uses clock_gettime(CLOCK_MONOTONIC_RAW) internally.
  * @param is_start when set to true, returns the jbpf_measure_start_time otherwise returns the jbpf_measure_stop_time.
  * @return The time in nanoseconds.

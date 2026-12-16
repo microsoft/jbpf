@@ -130,6 +130,15 @@ static const struct EbpfHelperPrototype jbpf_time_get_ns_proto = {
 };
 
 /*
+ * u64 jbpf_time_get_monotonic_ns()
+ *     Return: current monotonic time
+ */
+static const struct EbpfHelperPrototype jbpf_time_get_monotonic_ns_proto = {
+    .name = "time_get_monotonic_ns",
+    .return_type = EBPF_RETURN_TYPE_INTEGER,
+};
+
+/*
  * u64 jbpf_get_sys_time()
  *     Return: current system time (internal representation)
  */
@@ -263,6 +272,7 @@ std::vector<struct EbpfHelperPrototype> prototypes = {
     FN(control_input_receive),
     FN(get_output_buf),
     FN(send_output),
+    FN(time_get_monotonic_ns),
     /* EXTEND WITH THE NEW PROTOTYPES HERE */
 };
 
