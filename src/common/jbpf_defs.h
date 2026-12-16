@@ -104,6 +104,7 @@ enum jbpf_prog_type
  * @note JBPF_CONTROL_INPUT_RECEIVE: Receive data from control input
  * @note JBPF_GET_OUTPUT_BUF: Get output buffer pointer
  * @note JBPF_SEND_OUTPUT: Send output
+ * @note JBPF_TIME_GET_MONOTONIC_NS: Get monotonic time in ns
  * @note JBPF_NUM_HELPERS_MAX: Placeholder for the maximum number of helper functions
  * @ingroup core
  */
@@ -128,6 +129,7 @@ enum jbpf_helper_type
     JBPF_CONTROL_INPUT_RECEIVE,
     JBPF_GET_OUTPUT_BUF,
     JBPF_SEND_OUTPUT,
+    JBPF_TIME_GET_MONOTONIC_NS,
     JBPF_NUM_HELPERS_MAX, // Use this as the starting value for any additional helper functions
 };
 
