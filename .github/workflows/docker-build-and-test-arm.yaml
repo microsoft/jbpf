@@ -96,7 +96,7 @@ jobs:
         run: docker --version
 
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set Build Parameters
         id: set_params
@@ -137,17 +137,6 @@ jobs:
             -e INITIALIZE_SUBMODULES=0 \
             ${{ env.staticBuildParam }} ${{ env.sanitizerBuildParam }} jbpf_lib
 
-      - name: Build codelets /jbpf_tests/test_files
-        run: |
-          set -ex
-          source setup_jbpf_env.sh
-          sudo docker run \
-            -e JBPF_PATH=/jbpf \
-            -v "$(pwd)":/jbpf_out_lib \
-            -v "$(pwd)"/3p:/jbpf/3p \
-            ${{ env.staticBuildParam }} ${{ env.sanitizerBuildParam }} \
-            --entrypoint=/bin/bash jbpf_lib -c "cd /jbpf/jbpf_tests/test_files/codelets/ && make clean && make"
-
       - name: Build codelets /tools/stats_report
         run: |
           set -ex
@@ -183,7 +172,7 @@ jobs:
           fi
 
       - name: Upload Test Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: jbpf-arm64-test-artifacts-${{ matrix.dockerType }}-${{ matrix.testCase }}
           path: ${{ github.workspace }}/artifacts

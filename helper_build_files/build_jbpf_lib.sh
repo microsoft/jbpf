@@ -67,6 +67,14 @@ fi
 
 if [[ "$RUN_TESTS" == "1" ]]; then
     export JBPF_PATH=/jbpf
+    # Rebuild in the container where CTest loads the codelets, replacing the
+    # object files included in the image without changing the build directory.
+    codelet_dir="$JBPF_PATH/jbpf_tests/test_files/codelets"
+    if ! make -C "$codelet_dir" clean || ! make -C "$codelet_dir"; then
+        echo "Error building test codelets!"
+        exit 1
+    fi
+
     if ! ctest --output-on-failure --output-junit $JBPF_OUT_DIR/jbpf_tests.xml -F; then
         echo "Error running tests!"
         exit 1
